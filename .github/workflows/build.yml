@@ -7,6 +7,24 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: unzip -o KibetDimmer-main*.zip -d project
+      - name: Use Google mirror
+        run: |
+          cat > project/settings.gradle <<'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+              }
+          }
+          dependencyResolutionManagement {
+              repositories {
+                  google()
+                  maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+              }
+          }
+          rootProject.name = "KibetDimmer"
+          include ':app'
+          EOF
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
